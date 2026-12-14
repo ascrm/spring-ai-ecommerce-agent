@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ecommerce-cs-agent
+  config:
+    import: optional:classpath:application-local.yml
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:agent_cs}
+    username: ${POSTGRES_USER:agent}
+    password: ${POSTGRES_PASSWORD:agent_pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 3s
+  ai:
+    model:
+      embedding: ${AI_EMBEDDING_PROVIDER:openai}
+    openai:
+      base-url: ${AI_BASE_URL:https://api.deepseek.com}
+      api-key: ${AI_API_KEY:}
+      chat:
+        options:
+          model: ${AI_CHAT_MODEL:deepseek-flash}
+          temperature: 0.2
+      embedding:
+        base-url: ${AI_EMBEDDING_BASE_URL:https://api.siliconflow.cn}
+        api-key: ${AI_EMBEDDING_API_KEY:}
+        options:
+          model: ${AI_EMBEDDING_MODEL:BAAI/bge-m3}
+    vectorstore:
+      qdrant:
+        host: ${QDRANT_HOST:localhost}
+        port: ${QDRANT_PORT:6334}
+        collection-name: cs_policy_knowledge
+        initialize-schema: true
+
+app:
+  risk:
+    auto-refund-limit: 50.00
+    after-sales-window-days: 7
+  memory:
+    max-messages: 12
+    ttl-minutes: 120
